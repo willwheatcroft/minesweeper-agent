@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minesweeper Solver</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Agentic AI Solver for Minesweeper</h1>
+
+    <div class="settings-panel">
+        <label>Rows:  <input type="number" id="inputRows"  value="16"></label>
+        <label>Cols:  <input type="number" id="inputCols"  value="16"></label>
+        <label>Mines: <input type="number" id="inputMines" value="40"></label>
+        <button class="btn-apply" id="applyBtn" onclick="applySettings()">Apply & Reset</button>
+    </div>
+    <div id="settingsError"></div>
+
+    <div class="mode-panel">
+        <label>Mode:
+            <select id="modeSelect" onchange="onModeChange()">
+                <option value="agent">Agent</option>
+                <option value="player">Player</option>
+            </select>
+        </label>
+        <div id="agentControls">
+            <label>Agent:
+                <select id="agentTypeSelect" onchange="onAgentTypeChange()">
+                    <option value="csp-basic">CSP Basic</option>
+                    <option value="csp-subset">CSP + Subset</option>
+                    <option value="backtracking">Backtracking CSP</option>
+                    <option value="probabilistic">Probabilistic</option>
+                </select>
+            </label>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="initGame()">Reset Board</button>
+        <button id="agentBtn" onclick="agentStep()">Agent Step</button>
+    </div>
+
+    <div id="board"></div>
+    <div id="status">Ready to play!</div>
+    <div id="stats">Mines Left: <span id="minesLeftCounter">0</span></div>
+
+    <!-- Loading components order: Game, Base Agent, All Agents-->
+    <script src="game.js"></script>
+    <script src="agent.js"></script>
+    <script src="./agents/cspBasic.js"></script>
+    <script src="./agents/cspSubset.js"></script>
+    <script src="./agents/probabilistic.js"></script>
+    <script src="./agents/cspBacktracking.js"></script>
+
+</body>
+</html>
